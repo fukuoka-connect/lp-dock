@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fukuoka-connect.github.io/lp-dock/sitemap.xml

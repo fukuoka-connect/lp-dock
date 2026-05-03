@@ -1,0 +1,5 @@
+# 内部用・営業ドキュメント（公開しない）
+_sales/
+.DS_Store
+*.log
+node_modules/
