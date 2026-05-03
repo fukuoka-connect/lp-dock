@@ -99,6 +99,7 @@
     const params = new URLSearchParams();
     params.set('url', targetUrl);
     params.set('strategy', 'mobile');
+    params.set('key', 'AIzaSyCEpBfCx1zKDJNi4miYQfsEF1gYGJPhGa4');
     CATEGORIES.forEach(c => params.append('category', c));
 
     const fullUrl = `${PSI_ENDPOINT}?${params.toString()}`;
