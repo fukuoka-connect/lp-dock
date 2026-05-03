@@ -147,7 +147,7 @@
       <span class="brand-mark">⊕</span>
       <span class="brand-text">LP人間ドック<span class="brand-loc">｜福岡</span></span>
     </a>
-    <a href="#apply" class="nav-cta">無料セルフチェック</a>
+    <a href="#check" class="nav-cta">無料セルフチェック</a>
   </div>
 </nav>
 
@@ -172,7 +172,7 @@
         福岡のプロが<span class="sm">、</span>あなたのLPをカルテにします<span class="sm">。</span>
       </p>
       <div class="hero-cta-row">
-        <a href="#apply" class="btn-primary">
+        <a href="#check" class="btn-primary">
           <span>無料セルフチェックを受ける</span>
           <span class="arrow">→</span>
         </a>
@@ -314,6 +314,81 @@
     <div class="items-foot">
       <span class="badge">プロ診断はさらに +10項目</span>
       <span>競合比較／検索意図分析／GA4設定／構造化データ／OGP／フォーム最適化／コンバージョンファネル／ブランドトーン／写真品質／ライティング</span>
+    </div>
+  </div>
+</section>
+
+<!-- 無料セルフチェック（PageSpeed Insights連携） -->
+<section id="check" class="check">
+  <div class="container">
+    <div class="sect-head">
+      <span class="sect-no">EXPRESS / SELF-CHECK</span>
+      <h2 class="sect-title">いますぐ<span class="sm">、</span>無料セルフチェック<span class="sm">。</span></h2>
+      <p class="sect-lead">URLを入力するだけ。Googleの公式指標で4つの健康度を即診断します。</p>
+    </div>
+
+    <form class="check-form" id="checkForm" autocomplete="off" novalidate>
+      <label class="check-label" for="checkUrl">あなたのホームページのURL</label>
+      <div class="check-input-row">
+        <input
+          type="url"
+          id="checkUrl"
+          name="checkUrl"
+          placeholder="https://example.com"
+          required
+          inputmode="url"
+          autocapitalize="off"
+          spellcheck="false">
+        <button type="submit" class="check-btn" id="checkBtn">
+          <span class="check-btn-text">診断する</span>
+          <span class="check-btn-arrow">→</span>
+        </button>
+      </div>
+      <p class="check-note">※ Google PageSpeed Insightsの公開APIを使用。所要時間 約15〜30秒。お客様のデータは保存されません。</p>
+      <p class="check-error" id="checkError" role="alert" aria-live="polite"></p>
+    </form>
+
+    <!-- ローディング -->
+    <div class="check-loading" id="checkLoading" aria-hidden="true">
+      <div class="loading-ekg">
+        <svg viewBox="0 0 600 80" preserveAspectRatio="none">
+          <polyline points="0,40 80,40 100,40 120,10 140,70 160,40 240,40 260,40 280,15 300,65 320,40 400,40 420,40 440,12 460,68 480,40 600,40"/>
+        </svg>
+      </div>
+      <p class="loading-text">診断中<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+      <p class="loading-sub" id="loadingSub">カルテを書いています</p>
+    </div>
+
+    <!-- 結果表示 -->
+    <div class="check-result" id="checkResult" aria-hidden="true">
+      <div class="result-header">
+        <div class="result-meta">
+          <span class="result-label">DIAGNOSIS RESULT</span>
+          <span class="result-no" id="resultNo">No. ——</span>
+        </div>
+        <div class="result-url" id="resultUrl">https://</div>
+      </div>
+
+      <div class="gauges" id="gauges">
+        <!-- JSで生成 -->
+      </div>
+
+      <div class="hints" id="hints">
+        <h3 class="hints-title">主な改善ポイント</h3>
+        <div class="hints-list" id="hintsList"></div>
+      </div>
+
+      <div class="result-cta">
+        <p class="result-cta-lead">
+          ——スコアの<strong>「なぜ」</strong>と<strong>「どう直すか」</strong>を、<br>
+          福岡のプロが日本語で解説します<span class="sm">。</span>
+        </p>
+        <p class="result-cta-price">詳しい10項目診断は<em>¥5,500</em>から</p>
+        <a href="#price" class="result-cta-btn">料金プランを見る →</a>
+        <a href="#apply" class="result-cta-sub">そのまま申込フォームへ</a>
+      </div>
+
+      <button type="button" class="result-redo" id="resultRedo">別のURLで診断しなおす</button>
     </div>
   </div>
 </section>
@@ -534,7 +609,7 @@
       あなたの店、あなたのサービス、そしてあなた自身にも、素晴らしい価値があります。<br>
       地方の小さな商売でも——福岡で、一緒に考えませんか？
     </p>
-    <a href="#apply" class="fcta-btn">無料セルフチェックを受ける →</a>
+    <a href="#check" class="fcta-btn">無料セルフチェックを受ける →</a>
   </div>
 </section>
 
@@ -573,5 +648,6 @@
   </div>
 </footer>
 
+<script src="check.js" defer></script>
 </body>
 </html>
