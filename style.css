@@ -757,6 +757,13 @@ em { font-style: normal; color: var(--accent); }
 }
 .apply-fallback a { color: var(--accent-2); border-bottom: 1px solid var(--accent-2); }
 .apply-fallback a:hover { color: #fff; border-color: #fff; }
+/* スマホ: フォームを横いっぱいに広げ、枠内スクロールをなくす */
+@media (max-width: 560px) {
+  section.apply { padding-left: 12px; padding-right: 12px; }
+  .apply > .container { padding-left: 0; padding-right: 0; }
+  .apply-frame { padding: 0; }
+  .apply-frame iframe { height: 1800px; }
+}
 
 /* ============================================ Final CTA */
 .final-cta {
